@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Yes / No Flow</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: #020617;
+      padding: 2rem;
+      border-radius: 12px;
+      width: 360px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.4rem 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .yes {
+      background: #22c55e;
+      color: #022c22;
+    }
+
+    .no {
+      background: #ef4444;
+      color: #450a0a;
+    }
+
+    .progress {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+    #animal {
+  width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+}
+.fade {
+  animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img id="animal" alt="cute animal" />
+    <h1 id="prompt"></h1>
+
+    <button class="yes" onclick="answer(true)">Yes</button>
+    <button class="no" onclick="answer(false)">No</button>
+
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <script>
+    const prompts = [
+  {
+    text: "Bagus kan boo?",
+    image: "images/dog.png"
+  },
+  {
+    text: "Lucu kan?",
+    image: "images/dog2.png"
+  },
+  {
+    text: "Mau lagi? gih klik lagi",
+    image: "images/dog3.png"
+  },
+  {
+    text: "mo liat poop aq ga boo?",
+    image: "images/dog4.png"
+  },
+  {
+    text: "Miss me?",
+    image: "images/dog5.png"
+  },
+    {
+    text: "Muah, miss you too boo",
+    image: "images/dog6.png"
+  }
+];
+
+
+    let index = 0;
+    const answers = [];
+
+    const promptEl = document.getElementById("prompt");
+    const progressEl = document.getElementById("progress");
+
+   const imageEl = document.getElementById("animal");
+
+function render() {
+  if (index < prompts.length) {
+    promptEl.textContent = prompts[index].text;
+    imageEl.src = prompts[index].image;
+
+    promptEl.classList.remove("fade");
+    imageEl.classList.remove("fade");
+    void promptEl.offsetWidth; // force reflow
+    promptEl.classList.add("fade");
+    imageEl.classList.add("fade");
+
+    progressEl.textContent = `Question ${index + 1} of ${prompts.length}`;
+  } else {
+    showResult();
+  }
+}
+
+
+
+    function answer(value) {
+  answers.push({
+    question: prompts[index].text,
+    answer: value ? "Yes" : "No"
+  });
+  index++;
+  render();
+}
+
+
+    function showResult() {
+      const yesCount = answers.filter(a => a.answer === "Yes").length;
+
+      promptEl.innerHTML = `
+        Done.<br><br>
+        You answered <strong>${yesCount}</strong> yes out of ${answers.length}.
+      `;
+
+      progressEl.textContent = "Refresh to restart";
+      document.querySelectorAll("button").forEach(b => b.style.display = "none");
+    }
+
+    render();
+  </script>
+
+</body>
+</html>
